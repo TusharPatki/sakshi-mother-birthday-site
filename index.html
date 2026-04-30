@@ -610,7 +610,14 @@
   }
 
   // ===== MEMORIES =====
-  const memoryData = Array(6).fill(null).map((_, i) => ({ img: null, caption: `Click to write about this memory...` }));
+  const memoryData = [
+    { img: './memories/memory1.png', caption: 'Click to write about this memory...' },
+    { img: './memories/memory2.png', caption: 'Click to write about this memory...' },
+    { img: './memories/memory3.png', caption: 'Click to write about this memory...' },
+    { img: './memories/memory4.png', caption: 'Click to write about this memory...' },
+    { img: null, caption: 'Click to write about this memory...' },
+    { img: null, caption: 'Click to write about this memory...' }
+  ];
 
   function renderMemories() {
     const grid = document.getElementById('collageGrid');
