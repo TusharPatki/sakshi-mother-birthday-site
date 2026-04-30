@@ -250,29 +250,6 @@
     border: 2px solid rgba(201,168,76,0.3);
   }
 
-  .yt-input-area {
-    text-align: center; margin-bottom: 2rem;
-  }
-  .yt-input-area label {
-    display: block; font-family: 'Caveat', cursive; font-size: 1.2rem;
-    color: var(--gold); margin-bottom: 0.8rem;
-  }
-  .yt-url-input {
-    width: 100%; max-width: 500px; padding: 0.8rem 1.2rem;
-    border-radius: 50px; border: 1px solid rgba(201,168,76,0.4);
-    background: rgba(255,255,255,0.08); color: white; font-size: 0.95rem;
-    outline: none; transition: border 0.2s;
-  }
-  .yt-url-input::placeholder { color: rgba(255,255,255,0.4); }
-  .yt-url-input:focus { border-color: var(--gold); }
-  .yt-load-btn {
-    display: inline-block; margin-top: 0.8rem; padding: 0.6rem 1.8rem;
-    background: var(--gold); color: var(--plum); font-weight: 600;
-    border-radius: 50px; border: none; cursor: pointer; font-size: 0.95rem;
-    transition: opacity 0.2s;
-  }
-  .yt-load-btn:hover { opacity: 0.85; }
-
   .yt-placeholder {
     max-width: 800px; margin: 0 auto;
     border-radius: 20px; overflow: hidden;
@@ -502,13 +479,6 @@
       <h2 class="section-title" style="color:white">Songs That Remind Me of You</h2>
     </div>
 
-    <div class="yt-input-area">
-      <label>Paste your YouTube Playlist URL 🎶</label>
-      <input type="text" class="yt-url-input" id="ytUrl" placeholder="https://www.youtube.com/playlist?list=..." value="https://youtube.com/playlist?list=PLKjMg69113ojVjSfpJ034Mrko8vrGCwEc&si=AH8Doqs1v62zcujd" />
-      <br>
-      <button class="yt-load-btn" onclick="loadPlaylist()">Load Playlist ▶</button>
-    </div>
-
     <div id="ytContainer">
       <div class="yt-placeholder">
         <div class="yt-placeholder-icon">🎧</div>
@@ -687,21 +657,7 @@
 
   // ===== PLAYLIST =====
   function loadPlaylist() {
-    const url = document.getElementById('ytUrl').value.trim();
-    if (!url) { alert('Please paste a YouTube URL!'); return; }
-
-    let embedUrl = '';
-    // Handle playlist
-    const plMatch = url.match(/[?&]list=([^&]+)/);
-    const vidMatch = url.match(/(?:v=|youtu\.be\/)([^&?]+)/);
-    if (plMatch) {
-      embedUrl = `https://www.youtube.com/embed/videoseries?list=${plMatch[1]}&autoplay=0`;
-    } else if (vidMatch) {
-      embedUrl = `https://www.youtube.com/embed/${vidMatch[1]}`;
-    } else {
-      alert('Please paste a valid YouTube URL!'); return;
-    }
-
+    const embedUrl = 'https://www.youtube.com/embed/videoseries?list=PLKjMg69113ojVjSfpJ034Mrko8vrGCwEc&autoplay=0';
     const container = document.getElementById('ytContainer');
     container.innerHTML = `
       <div class="yt-embed-wrapper">
